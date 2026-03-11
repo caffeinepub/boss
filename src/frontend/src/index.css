@@ -1,0 +1,121 @@
+@font-face {
+  font-family: "Sora";
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+  src: url("/assets/fonts/Sora.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("/assets/fonts/BricolageGrotesque.woff2") format("woff2");
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0.12 0.02 285;
+    --foreground: 0.95 0.01 285;
+    --card: 0.16 0.025 285;
+    --card-foreground: 0.95 0.01 285;
+    --popover: 0.14 0.02 285;
+    --popover-foreground: 0.95 0.01 285;
+    --primary: 0.65 0.22 295;
+    --primary-foreground: 0.98 0.005 285;
+    --secondary: 0.22 0.04 285;
+    --secondary-foreground: 0.9 0.01 285;
+    --muted: 0.2 0.03 285;
+    --muted-foreground: 0.6 0.05 285;
+    --accent: 0.55 0.25 300;
+    --accent-foreground: 0.98 0.005 285;
+    --destructive: 0.55 0.2 25;
+    --destructive-foreground: 0.98 0.005 285;
+    --border: 0.25 0.04 285;
+    --input: 0.2 0.03 285;
+    --ring: 0.65 0.22 295;
+    --radius: 1rem;
+    --chart-1: 0.65 0.22 295;
+    --chart-2: 0.55 0.25 300;
+    --chart-3: 0.7 0.15 260;
+    --chart-4: 0.6 0.18 310;
+    --chart-5: 0.75 0.12 280;
+    --sidebar: 0.14 0.025 285;
+    --sidebar-foreground: 0.95 0.01 285;
+    --sidebar-primary: 0.65 0.22 295;
+    --sidebar-primary-foreground: 0.98 0.005 285;
+    --sidebar-accent: 0.22 0.04 285;
+    --sidebar-accent-foreground: 0.9 0.01 285;
+    --sidebar-border: 0.25 0.04 285;
+    --sidebar-ring: 0.65 0.22 295;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body;
+    background: radial-gradient(
+      ellipse at top,
+      oklch(0.18 0.06 295) 0%,
+      oklch(0.1 0.02 285) 60%
+    );
+    min-height: 100dvh;
+  }
+}
+
+@layer utilities {
+  .glow-purple {
+    box-shadow: 0 0 20px oklch(0.65 0.22 295 / 0.4), 0 0 60px
+      oklch(0.65 0.22 295 / 0.15);
+  }
+  .glow-text {
+    text-shadow: 0 0 20px oklch(0.65 0.22 295 / 0.8);
+  }
+  .holographic-border {
+    border: 1px solid oklch(0.65 0.22 295 / 0.3);
+    background: linear-gradient(
+      135deg,
+      oklch(0.18 0.06 295 / 0.8),
+      oklch(0.14 0.03 285 / 0.9)
+    );
+    backdrop-filter: blur(12px);
+  }
+  .message-user {
+    background: linear-gradient(
+      135deg,
+      oklch(0.55 0.22 295),
+      oklch(0.45 0.2 305)
+    );
+  }
+  .message-zara {
+    background: linear-gradient(
+      135deg,
+      oklch(0.2 0.05 285),
+      oklch(0.17 0.04 295)
+    );
+    border: 1px solid oklch(0.65 0.22 295 / 0.2);
+  }
+  .pulse-green {
+    animation: pulse-green 2s infinite;
+  }
+  @keyframes pulse-green {
+    0%,
+    100% {
+      box-shadow: 0 0 0 0 oklch(0.75 0.2 145 / 0.6);
+    }
+    50% {
+      box-shadow: 0 0 0 5px oklch(0.75 0.2 145 / 0);
+    }
+  }
+  .scroll-smooth {
+    scroll-behavior: smooth;
+  }
+}
